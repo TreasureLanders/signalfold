@@ -1,6 +1,6 @@
 # signalfold — open, modular YouTube research tools
 
-![tests](https://github.com/YOUR_USERNAME/signalfold/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/patelrk1749/signalfold/actions/workflows/tests.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 Find what's working in your niche — breakout videos, rising topics, keywords
@@ -29,8 +29,8 @@ Shared pieces: `youtube_api.py` (all API calls + quota counter) and `utils.py`.
 ## Setup
 
 1. Install Python 3.10+, then either
-   - install straight from GitHub: `pip install "signalfold[mcp] @ git+https://github.com/YOUR_USERNAME/signalfold"`
-   - or clone and install locally: `git clone https://github.com/YOUR_USERNAME/signalfold && cd signalfold && pip install -e ".[mcp,dev]"`
+   - install straight from GitHub: `pip install "signalfold[mcp] @ git+https://github.com/patelrk1749/signalfold"`
+   - or clone and install locally: `git clone https://github.com/patelrk1749/signalfold && cd signalfold && pip install -e ".[mcp,dev]"`
 
    This adds two commands: `signalfold` (same as `python -m signalfold`) and `signalfold-mcp`.
 2. Get a free YouTube Data API v3 key: Google Cloud Console → new project →
