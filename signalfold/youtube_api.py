@@ -33,11 +33,34 @@ def parse_duration(iso: str) -> int:
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
+def load_dotenv(path: str | os.PathLike = ".env") -> None:
+    """Read KEY=VALUE lines from a .env file (current folder) into the
+    environment, without overriding variables that are already set.
+    Also accepts a file accidentally saved as .env.txt (Windows Notepad)."""
+    from pathlib import Path
+
+    p = Path(path)
+    if not p.exists() and Path(str(p) + ".txt").exists():
+        p = Path(str(p) + ".txt")
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip().removeprefix("export ").strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 class YouTube:
     def __init__(self, api_key: str | None = None, timeout: int = 20):
+        load_dotenv()
         self.key = api_key or os.environ.get("YOUTUBE_API_KEY")
         if not self.key:
-            raise YouTubeError("Set YOUTUBE_API_KEY or pass api_key=")
+            raise YouTubeError("No API key found. Put YOUTUBE_API_KEY=your-key in a .env file in this folder, or set it in your terminal.")
         self.timeout = timeout
         self.quota_used = 0
 

@@ -30,8 +30,9 @@ def run(capsys, *argv):
 
 # ---- API client -------------------------------------------------------------
 
-def test_missing_key_is_clear(monkeypatch):
+def test_missing_key_is_clear(monkeypatch, tmp_path):
     monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)  # an empty folder, so a real .env can't be found
     with pytest.raises(YouTubeError, match="YOUTUBE_API_KEY"):
         YouTube()
 
@@ -198,3 +199,24 @@ def test_mcp_all_tools(fake):
     for name, args in calls.items():
         res = asyncio.run(mcp_server.mcp.call_tool(name, args))
         assert not getattr(res, "isError", False), f"{name} failed: {res}"
+
+
+@pytest.mark.parametrize("fname,content", [
+    (".env", "YOUTUBE_API_KEY=TESTKEY\n"),
+    (".env.txt", "﻿# notepad file\nYOUTUBE_API_KEY = \"TESTKEY\"\n"),
+    (".env", "export YOUTUBE_API_KEY='TESTKEY'\n"),
+])
+def test_dotenv_file(fake, monkeypatch, tmp_path, capsys, fname, content):
+    monkeypatch.delenv("YOUTUBE_API_KEY")
+    (tmp_path / fname).write_text(content, encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    out, _ = run(capsys, "stats", "@smallfit")
+    assert out["subscribers"] == 4000
+
+
+def test_no_key_message(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit):
+        cli.main(["stats", "@x"])
+    assert ".env" in capsys.readouterr().err

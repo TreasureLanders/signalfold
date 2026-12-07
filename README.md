@@ -35,7 +35,11 @@ Shared pieces: `youtube_api.py` (all API calls + quota counter) and `utils.py`.
    This adds two commands: `signalfold` (same as `python -m signalfold`) and `signalfold-mcp`.
 2. Get a free YouTube Data API v3 key: Google Cloud Console → new project →
    enable **YouTube Data API v3** → Credentials → Create API key.
-3. `export YOUTUBE_API_KEY=your-key` (Windows: `set YOUTUBE_API_KEY=your-key`)
+3. Save the key in a file named `.env` in the signalfold folder (one line:
+   `YOUTUBE_API_KEY=your-key`). A copy of `.env.example` works; a file Notepad
+   saved as `.env.txt` is read too. `.env` is in `.gitignore`, so it is never
+   uploaded. Or set it in your terminal instead: `export YOUTUBE_API_KEY=your-key`
+   (Windows: `set YOUTUBE_API_KEY=your-key`).
 
 ## Command line examples
 

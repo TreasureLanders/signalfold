@@ -50,8 +50,10 @@ def main():
     p.add_argument("--topic", default="home workout", help="a niche/topic to test with")
     a = p.parse_args()
 
+    from signalfold.youtube_api import load_dotenv
+    load_dotenv()
     if not os.environ.get("YOUTUBE_API_KEY"):
-        sys.exit("Set YOUTUBE_API_KEY first (see README > Setup).")
+        sys.exit("No API key found. Put YOUTUBE_API_KEY=your-key in a .env file in this folder.")
 
     # keep the test's competitor list away from your real one
     competitors.STORE = Path(tempfile.mkdtemp()) / "competitors.json"
