@@ -34,8 +34,10 @@ def tag_analysis(yt: YouTube, query: str, sample: int = 20) -> list[dict]:
         for t in {t.lower() for t in r["tags"]}:
             counts[t] += 1
             views.setdefault(t, []).append(r["views"])
-    return [{"tag": t, "used_by": c, "median_views": int(safe_median(views[t]))}
-            for t, c in counts.most_common(30)]
+    rows = [{"tag": t, "used_by": c, "median_views": int(safe_median(views[t]))}
+            for t, c in counts.items()]
+    rows.sort(key=lambda r: (-r["used_by"], -r["median_views"], r["tag"]))
+    return rows[:30]
 
 
 def seo_check(title: str, description: str, tags: list[str], keyword: str) -> dict:

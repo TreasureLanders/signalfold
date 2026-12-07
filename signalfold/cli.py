@@ -7,7 +7,7 @@ import sys
 
 from . import (channel, comments, competitors, earnings, keywords, outliers, tags,
                titles, trending)
-from .youtube_api import YouTube
+from .youtube_api import YouTube, YouTubeError
 
 
 def _print(obj):
@@ -58,6 +58,22 @@ def main(argv=None):
     s = sub.add_parser("comments", help="comment insights");     s.add_argument("video")
 
     a = p.parse_args(argv)
+    try:
+        _run(a)
+    except YouTubeError as e:
+        msg = str(e)
+        hint = ""
+        if "quotaExceeded" in msg:
+            hint = " (daily quota used up; it resets at midnight Pacific time)"
+        elif "API key not valid" in msg or "keyInvalid" in msg:
+            hint = " (check YOUTUBE_API_KEY)"
+        elif "accessNotConfigured" in msg or "has not been used" in msg:
+            hint = " (enable 'YouTube Data API v3' in Google Cloud Console)"
+        print(f"error: {msg[:300]}{hint}", file=sys.stderr)
+        sys.exit(1)
+
+
+def _run(a):
     offline = {"suggest", "title", "title-ideas", "earnings"}
     yt = None if a.cmd in offline else YouTube()
 

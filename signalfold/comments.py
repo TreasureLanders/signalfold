@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from .youtube_api import YouTube
+from .youtube_api import YouTube, YouTubeError
 
 REQUEST = re.compile(r"\b(can you|could you|please (make|do)|make a video|do a video|"
                      r"next video|part 2|tutorial on)\b", re.I)
@@ -21,7 +21,12 @@ STOP = set("the a an and or of to in on for with is are i you this that it was b
 
 def comment_insights(yt: YouTube, video_id: str, limit: int = 100) -> dict:
     m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", video_id)
-    texts = yt.comments(m.group(1) if m else video_id, limit)
+    try:
+        texts = yt.comments(m.group(1) if m else video_id, limit)
+    except YouTubeError as e:
+        if "commentsDisabled" in str(e):
+            return {"analysed": 0, "note": "Comments are disabled on this video."}
+        raise
     questions = [t for t in texts if "?" in t]
     requests_ = [t for t in texts if REQUEST.search(t)]
     praise = sum(bool(PRAISE.search(t)) for t in texts)

@@ -94,9 +94,28 @@ keyword_score, score_title, daily_ideas, competitors_compare, …).
 - The keyword suggestions use Google's public autocomplete endpoint, which is
   unofficial and may change.
 
-## Tests
+## Testing
 
-`python -m pytest tests` — runs offline against a fake API client.
+**Offline (no API key, no internet):**
+
+```bash
+pip install -e ".[dev,mcp]"
+pytest
+```
+
+36 tests run every CLI command and all 17 MCP tools through the real HTTP code
+against a simulated YouTube API (`tests/fake_youtube.py`), including paging past
+50 videos, every channel/video URL format, comments turned off and missing keys.
+GitHub Actions runs them on every push.
+
+**Live (your API key, ~700 quota units, read-only):**
+
+```bash
+export YOUTUBE_API_KEY=your-key
+python scripts/live_check.py --channel @yourchannel --topic "your niche"
+```
+
+Prints PASS/FAIL for each of the 17 commands. Run it before each release.
 
 ## Project layout
 
@@ -109,7 +128,8 @@ signalfold/
 │   ├── trending.py competitors.py earnings.py comments.py
 │   ├── cli.py           # `signalfold` command
 │   └── mcp_server.py    # `signalfold-mcp` — Claude integration
-├── tests/               # offline tests (fake API client)
+├── tests/               # offline tests (simulated YouTube API)
+├── scripts/live_check.py  # live test with your API key
 └── .github/workflows/   # runs the tests on every push
 ```
 
