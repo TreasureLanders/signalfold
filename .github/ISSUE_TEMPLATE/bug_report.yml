@@ -1,0 +1,23 @@
+name: Report a bug
+description: Something doesn't work or gives a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, and what did you expect instead?
+      placeholder: "I ran `signalfold outliers \"home workout\"` and got ..."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message or output
+      description: Paste it here. Remove your API key if it appears anywhere.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Your setup
+      placeholder: "Windows 11, Python 3.14, signalfold 0.1.0"
