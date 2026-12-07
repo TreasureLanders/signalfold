@@ -107,7 +107,7 @@ pip install -e ".[dev,mcp]"
 pytest
 ```
 
-36 tests run every CLI command and all 17 MCP tools through the real HTTP code
+40 tests run every CLI command and all 17 MCP tools through the real HTTP code
 against a simulated YouTube API (`tests/fake_youtube.py`), including paging past
 50 videos, every channel/video URL format, comments turned off and missing keys.
 GitHub Actions runs them on every push.
