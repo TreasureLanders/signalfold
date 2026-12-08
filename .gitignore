@@ -9,3 +9,8 @@ venv/
 .env
 .DS_Store
 .env.txt
+
+# media (videos, voiceovers)
+*.mp3
+*.mp4
+*.wav
